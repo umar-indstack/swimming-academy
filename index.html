@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AquaFlow Swimming Academy | Learn to Swim</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --container: 1000px;
+  --pad: 24px;
+  --water: #0e7490;
+  --water-light: #06b6d4;
+  --water-pale: #cffafe;
+  --water-bg: #ecfeff;
+  --ink: #134e4a;
+  --ink-light: #5eead4;
+  --white: #ffffff;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { overflow-x: hidden; scroll-behavior: smooth; }
+body { font-family: 'Nunito', sans-serif; background: var(--water-bg); color: var(--ink); line-height: 1.7; overflow-x: hidden; }
+img { max-width: 100%; height: auto; display: block; }
+img[src=""], img:not([src]) { opacity: 0; }
+
+.wrap { max-width: var(--container); margin: 0 auto; padding-left: var(--pad); padding-right: var(--pad); }
+
+header { background: var(--white); box-shadow: 0 2px 16px rgba(14,116,144,0.08); position: sticky; top: 0; z-index: 1000; }
+header .wrap { display: flex; align-items: center; justify-content: space-between; padding-top: 14px; padding-bottom: 14px; min-height: 60px; }
+.logo { font-size: 26px; font-weight: 800; color: var(--water); text-decoration: none; }
+.logo:hover { color: var(--water-light); }
+.nav { display: flex; align-items: center; gap: 6px; list-style: none; }
+.nav a { color: var(--ink); text-decoration: none; font-weight: 600; font-size: 15px; padding: 10px 14px; border-radius: 999px; transition: color 0.2s, background 0.2s; }
+.nav a:hover { color: var(--water); background: var(--water-pale); }
+.nav-mobile-cta { display: none; list-style: none; }
+.header-cta { flex-shrink: 0; }
+.btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 26px; background: var(--water); color: var(--white); border: none; border-radius: 999px; font-weight: 700; font-size: 15px; text-decoration: none; cursor: pointer; transition: background 0.2s, transform 0.2s; }
+.btn:hover { background: var(--water-light); transform: translateY(-2px); }
+.menu-btn { display: none; flex-direction: column; justify-content: center; gap: 5px; width: 44px; height: 44px; background: var(--water-pale); border: none; border-radius: 12px; cursor: pointer; padding: 10px; }
+.menu-btn span { display: block; width: 20px; height: 2px; background: var(--water); border-radius: 1px; transition: transform 0.2s, opacity 0.2s; }
+.menu-btn.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.menu-btn.active span:nth-child(2) { opacity: 0; }
+.menu-btn.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* Hero: full-bleed, centered, wave bottom */
+.hero { position: relative; min-height: 85vh; display: flex; align-items: center; justify-content: center; text-align: center; overflow: hidden; }
+.hero-bg { position: absolute; inset: 0; }
+.hero-bg img { width: 100%; height: 100%; object-fit: cover; }
+.hero-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14,116,144,0.5) 0%, rgba(6,182,212,0.7) 100%); }
+.hero .wrap { position: relative; z-index: 2; color: var(--white); }
+.hero .label { font-size: 13px; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; color: var(--water-pale); margin-bottom: 16px; }
+.hero h1 { font-size: clamp(42px, 7vw, 62px); font-weight: 800; line-height: 1.15; margin-bottom: 20px; text-shadow: 0 2px 20px rgba(0,0,0,0.2); }
+.hero p { font-size: 19px; max-width: 500px; margin: 0 auto 28px; opacity: 0.95; }
+.hero-wave { position: absolute; bottom: 0; left: 0; right: 0; height: 80px; background: var(--water-bg); border-radius: 50% 50% 0 0 / 100% 100% 0 0; transform: scaleX(1.2); }
+
+/* Programs: stacked full-width blocks */
+.programs { padding: 0; }
+.prog-block { display: grid; grid-template-columns: 1fr 1fr; gap: 0; min-height: 320px; align-items: center; }
+.prog-block:nth-child(even) { direction: rtl; }
+.prog-block:nth-child(even) > * { direction: ltr; }
+.prog-block .text { padding: 56px 48px; background: var(--white); }
+.prog-block:nth-child(even) .text { background: var(--water-pale); }
+.prog-block .img { min-height: 280px; background: var(--water); }
+.prog-block .img img { width: 100%; height: 100%; object-fit: cover; }
+.prog-block .icon { font-size: 48px; margin-bottom: 16px; }
+.prog-block h3 { font-size: 28px; font-weight: 800; color: var(--ink); margin-bottom: 12px; }
+.prog-block p { font-size: 16px; color: var(--ink); opacity: 0.9; line-height: 1.65; }
+.prog-block .age { font-size: 13px; font-weight: 700; color: var(--water); margin-top: 14px; }
+
+/* Levels: vertical timeline with wave feel */
+.levels { padding: 72px 0; background: var(--white); }
+.levels h2 { font-size: 38px; font-weight: 800; color: var(--ink); margin-bottom: 48px; text-align: center; }
+.timeline { max-width: 560px; margin: 0 auto; }
+.timeline .step { display: flex; gap: 28px; padding: 28px 0; position: relative; }
+.timeline .step::before { content: ''; position: absolute; left: 23px; top: 56px; bottom: -8px; width: 3px; background: linear-gradient(180deg, var(--water-light), var(--water-pale)); border-radius: 2px; }
+.timeline .step:last-child::before { display: none; }
+.timeline .num { width: 50px; height: 50px; background: var(--water); color: var(--white); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 20px; flex-shrink: 0; }
+.timeline h3 { font-size: 22px; font-weight: 800; color: var(--ink); margin-bottom: 10px; }
+.timeline p { font-size: 15px; color: var(--ink); opacity: 0.85; line-height: 1.65; }
+
+/* Safety: one row strip */
+.safety { padding: 56px 0; background: linear-gradient(135deg, var(--water) 0%, var(--water-light) 100%); color: var(--white); }
+.safety .wrap { display: flex; justify-content: center; gap: 64px; flex-wrap: wrap; }
+.safety .item { text-align: center; max-width: 220px; }
+.safety .item .icon { font-size: 48px; margin-bottom: 14px; }
+.safety .item h3 { font-size: 18px; font-weight: 800; margin-bottom: 8px; }
+.safety .item p { font-size: 14px; opacity: 0.95; line-height: 1.6; }
+
+/* Timings: one card, two cols */
+.timings { padding: 72px 0; background: var(--water-bg); }
+.timings h2 { font-size: 38px; font-weight: 800; color: var(--ink); margin-bottom: 40px; text-align: center; }
+.timing-one { max-width: 700px; margin: 0 auto; background: var(--white); border-radius: 24px; padding: 40px; box-shadow: 0 12px 40px rgba(14,116,144,0.1); display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+.timing-one h3 { font-size: 20px; font-weight: 800; color: var(--water); margin-bottom: 20px; }
+.timing-one ul { list-style: none; }
+.timing-one li { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--water-pale); font-size: 15px; color: var(--ink); }
+.timing-one li:last-child { border-bottom: none; }
+.timing-one .slot { font-weight: 700; color: var(--water); }
+
+/* Testimonial: one big centered */
+.testimonial { padding: 72px 0; background: var(--white); }
+.testimonial h2 { font-size: 38px; font-weight: 800; color: var(--ink); margin-bottom: 40px; text-align: center; }
+.test-big { max-width: 680px; margin: 0 auto; text-align: center; padding: 48px 40px; background: var(--water-pale); border-radius: 24px; }
+.test-big .quote { font-size: 22px; font-weight: 600; color: var(--ink); line-height: 1.7; margin-bottom: 24px; }
+.test-big .name { font-weight: 800; color: var(--water); }
+.test-big .role { font-size: 14px; color: var(--ink); opacity: 0.8; margin-top: 6px; }
+.test-small { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; max-width: 680px; margin: 32px auto 0; }
+.test-small .q { font-size: 15px; color: var(--ink); line-height: 1.65; margin-bottom: 12px; font-style: italic; }
+.test-small .n { font-weight: 700; font-size: 14px; }
+.test-small .r { font-size: 13px; opacity: 0.8; }
+
+/* FAQ: two columns */
+.faq { padding: 72px 0; background: var(--water-bg); }
+.faq h2 { font-size: 38px; font-weight: 800; color: var(--ink); margin-bottom: 40px; text-align: center; }
+.faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 48px; max-width: 800px; margin: 0 auto; }
+.faq-item h4 { font-size: 17px; font-weight: 800; color: var(--ink); margin-bottom: 10px; }
+.faq-item p { font-size: 15px; color: var(--ink); opacity: 0.9; line-height: 1.65; }
+
+/* What to bring: checklist */
+.bring { padding: 72px 0; background: var(--white); }
+.bring h2 { font-size: 38px; font-weight: 800; color: var(--ink); margin-bottom: 12px; text-align: center; }
+.bring .sub { text-align: center; margin-bottom: 40px; font-size: 16px; color: var(--ink); opacity: 0.85; }
+.bring-list { max-width: 560px; margin: 0 auto; }
+.bring-list .group { margin-bottom: 32px; }
+.bring-list .group h3 { font-size: 20px; font-weight: 800; color: var(--water); margin-bottom: 16px; }
+.bring-list ul { list-style: none; }
+.bring-list li { padding: 10px 0 10px 36px; position: relative; font-size: 16px; color: var(--ink); }
+.bring-list li::before { content: '✓'; position: absolute; left: 0; color: var(--water-light); font-weight: 800; font-size: 18px; }
+
+/* CTA */
+.cta { background: linear-gradient(135deg, var(--water), var(--water-light)); color: var(--white); padding: 72px 0; text-align: center; }
+.cta h2 { font-size: 40px; font-weight: 800; margin-bottom: 14px; }
+.cta p { font-size: 17px; opacity: 0.95; margin-bottom: 24px; }
+.cta .btn { background: var(--white); color: var(--water); }
+.cta .btn:hover { background: var(--water-pale); }
+.cta a[href^="tel"] { color: var(--white); text-decoration: underline; font-size: 18px; font-weight: 700; margin-top: 16px; display: inline-block; }
+
+/* Footer: wave top, 2-col */
+footer { background: var(--ink); color: var(--white); padding-top: 60px; padding-bottom: 32px; position: relative; }
+footer::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 60px; background: var(--water-bg); border-radius: 0 0 50% 50% / 0 0 100% 100%; }
+footer .wrap { display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; position: relative; z-index: 1; }
+footer .logo { font-size: 24px; font-weight: 800; color: var(--white); margin-bottom: 12px; display: inline-block; text-decoration: none; }
+footer .logo:hover { color: var(--water-pale); }
+footer p, footer a { color: rgba(255,255,255,0.9); text-decoration: none; font-size: 15px; line-height: 1.8; }
+footer a:hover { color: var(--water-pale); }
+footer h4 { font-size: 12px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.6); margin-bottom: 16px; }
+footer .copy { grid-column: span 2; text-align: center; margin-top: 32px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.15); font-size: 13px; color: rgba(255,255,255,0.6); }
+
+@media (max-width: 1024px) {
+  .prog-block { grid-template-columns: 1fr; direction: ltr !important; }
+  .prog-block:nth-child(even) { direction: ltr; }
+  .prog-block .text { padding: 40px 24px; }
+  .prog-block .img { min-height: 220px; }
+  .timing-one { grid-template-columns: 1fr; }
+  .test-small { grid-template-columns: 1fr; }
+  .faq-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+  :root { --pad: 18px; }
+  .nav { position: fixed; top: 0; left: -100%; width: min(280px, 85vw); height: 100vh; background: var(--white); flex-direction: column; padding: 70px 20px 24px; gap: 4px; transition: left 0.3s; z-index: 999; box-shadow: 4px 0 24px rgba(0,0,0,0.1); }
+  .nav.active { left: 0; }
+  .nav-mobile-cta { display: block; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--water-pale); }
+  .nav-mobile-cta .btn { width: 100%; }
+  .header-cta { display: none; }
+  .menu-btn { display: flex; }
+  .hero { min-height: 75vh; }
+  .safety .wrap { gap: 40px; }
+  footer .wrap { grid-template-columns: 1fr; }
+  footer .copy { grid-column: span 1; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a href="#home" class="logo">AquaFlow</a>
+    <ul class="nav" id="nav">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#programs">Programs</a></li>
+      <li><a href="#levels">Levels</a></li>
+      <li><a href="#safety">Safety</a></li>
+      <li><a href="#timings">Timings</a></li>
+      <li><a href="#testimonials">Testimonials</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li class="nav-mobile-cta"><a class="btn" href="#contact">Enroll Now</a></li>
+    </ul>
+    <div class="header-cta"><a class="btn" href="#contact">Enroll Now</a></div>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="hero-bg"><img src="https://images.unsplash.com/photo-1530549387789-4c1017266635?w=1200&q=80" alt="AquaFlow Swimming"></div>
+    <div class="hero-shade"></div>
+    <div class="wrap">
+      <p class="label">Swimming Academy</p>
+      <h1>Learn to Swim. Swim for Life.</h1>
+      <p>Structured lessons for all ages — from first splash to competitive strokes. Heated pool, certified instructors, and a focus on safety and confidence.</p>
+      <a class="btn" href="#programs">Our Programs</a>
+    </div>
+    <div class="hero-wave"></div>
+  </section>
+
+  <section class="programs" id="programs">
+    <div class="prog-block">
+      <div class="text">
+        <div class="icon">👶</div>
+        <h3>Parent &amp; Toddler</h3>
+        <p>Water confidence for 2–4 year olds with a parent in the pool. Songs, games, and safe introduction to water.</p>
+        <span class="age">Ages 2–4</span>
+      </div>
+      <div class="img"><img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=600&q=80" alt="Parent and toddler"></div>
+    </div>
+    <div class="prog-block">
+      <div class="text">
+        <div class="icon">🏊</div>
+        <h3>Learn to Swim</h3>
+        <p>Structured levels from beginner to advanced. Breath control, strokes, and water safety. Small batches.</p>
+        <span class="age">Ages 4–14</span>
+      </div>
+      <div class="img"><img src="https://images.unsplash.com/photo-1530549387789-4c1017266635?w=600&q=80" alt="Learn to swim"></div>
+    </div>
+    <div class="prog-block">
+      <div class="text">
+        <div class="icon">⚡</div>
+        <h3>Squad &amp; Fitness</h3>
+        <p>For those ready for laps and technique. Competitive squad training and adult fitness swimming.</p>
+        <span class="age">Ages 8+ &amp; Adults</span>
+      </div>
+      <div class="img"><img src="https://images.unsplash.com/photo-1576610616656-d3aa5d1f4534?w=600&q=80" alt="Squad"></div>
+    </div>
+  </section>
+
+  <section class="levels" id="levels">
+    <div class="wrap">
+      <h2>Progression Levels</h2>
+      <div class="timeline">
+        <div class="step">
+          <div class="num">1</div>
+          <div>
+            <h3>Water Discovery</h3>
+            <p>Getting comfortable in the pool. Blowing bubbles, floating with support, and basic water safety.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="num">2</div>
+          <div>
+            <h3>Stroke Development</h3>
+            <p>Freestyle and backstroke. Kicking, arm action, and breathing. Introduction to breaststroke.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="num">3</div>
+          <div>
+            <h3>Stroke Refinement</h3>
+            <p>All four strokes. Turns, dives, and endurance. Ready for squad or advanced fitness.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="safety" id="safety">
+    <div class="wrap">
+      <div class="item">
+        <div class="icon">🦺</div>
+        <h3>Certified Instructors</h3>
+        <p>All instructors certified in swimming instruction and lifeguarding. Low student-to-instructor ratio.</p>
+      </div>
+      <div class="item">
+        <div class="icon">🏊‍♂️</div>
+        <h3>Lifeguard on Duty</h3>
+        <p>Lifeguard present during all lessons and open sessions. First aid and emergency protocols in place.</p>
+      </div>
+      <div class="item">
+        <div class="icon">🌡️</div>
+        <h3>Heated Pool</h3>
+        <p>Temperature-controlled pool. Clean, chlorinated water maintained to standards.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="timings" id="timings">
+    <div class="wrap">
+      <h2>Batch Timings</h2>
+      <div class="timing-one">
+        <div>
+          <h3>Morning</h3>
+          <ul>
+            <li><span>Parent &amp; Toddler</span><span class="slot">9:00 – 9:45 AM</span></li>
+            <li><span>Learn to Swim (Kids)</span><span class="slot">10:00 – 10:45 AM</span></li>
+            <li><span>Adult Fitness</span><span class="slot">11:00 – 11:45 AM</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Evening</h3>
+          <ul>
+            <li><span>Learn to Swim (Kids)</span><span class="slot">4:00 – 4:45 PM</span></li>
+            <li><span>Squad Training</span><span class="slot">5:00 – 6:30 PM</span></li>
+            <li><span>Adult Learn to Swim</span><span class="slot">6:45 – 7:30 PM</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="testimonial" id="testimonials">
+    <div class="wrap">
+      <h2>What Parents &amp; Swimmers Say</h2>
+      <div class="test-big">
+        <p class="quote">"My daughter was scared of water. Within two terms she was doing lengths. The instructors are so patient and the pool is always clean."</p>
+        <div class="name">Lakshmi R.</div>
+        <div class="role">Parent, Learn to Swim</div>
+      </div>
+      <div class="test-small">
+        <div>
+          <p class="q">"I learned to swim as an adult at AquaFlow. No judgment, clear progression, and now I do the fitness batch three times a week. Life-changing."</p>
+          <div class="n">Karthik M.</div>
+          <div class="r">Adult Learn to Swim</div>
+        </div>
+        <div>
+          <p class="q">"Squad training here got my son into the district team. Professional setup, great coaches, and the level of safety gives us total peace of mind."</p>
+          <div class="n">Priya &amp; Sanjay N.</div>
+          <div class="r">Parents, Squad</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq" id="faq">
+    <div class="wrap">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-grid">
+        <div class="faq-item">
+          <h4>What age can my child start?</h4>
+          <p>Parent &amp; Toddler is from 2 years. Learn to Swim typically starts at 4. We assess each child and place them in the right level.</p>
+        </div>
+        <div class="faq-item">
+          <h4>Do you offer a trial session?</h4>
+          <p>Yes. One trial session is available for ₹200 (deductible on enrollment). Book via phone or in person.</p>
+        </div>
+        <div class="faq-item">
+          <h4>What if my child misses a class?</h4>
+          <p>We allow a limited number of make-up classes per term, subject to batch availability. Inform us in advance when possible.</p>
+        </div>
+        <div class="faq-item">
+          <h4>What are the fees?</h4>
+          <p>Fees vary by program and batch. Learn to Swim is typically ₹2,200–2,800 per month; Squad and Adult Fitness differ. Contact us for current rates.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bring" id="bring">
+    <div class="wrap">
+      <h2>What to Bring</h2>
+      <p class="sub">Come prepared for a smooth, safe session.</p>
+      <div class="bring-list">
+        <div class="group">
+          <h3>Kids (Learn to Swim)</h3>
+          <ul>
+            <li>One-piece swimsuit or trunks</li>
+            <li>Swim cap (we can provide first time)</li>
+            <li>Goggles (optional but helpful)</li>
+            <li>Towel and change of clothes</li>
+            <li>Plastic bag for wet gear</li>
+          </ul>
+        </div>
+        <div class="group">
+          <h3>Parent &amp; Toddler</h3>
+          <ul>
+            <li>Swim nappy if not toilet-trained</li>
+            <li>Parent: swimwear and towel · Child: swimsuit, cap, towel</li>
+            <li>Warm layer for after (optional)</li>
+          </ul>
+        </div>
+        <div class="group">
+          <h3>Squad &amp; Adults</h3>
+          <ul>
+            <li>Competitive swimsuit or fitness wear</li>
+            <li>Goggles and cap (required for squad)</li>
+            <li>Water bottle and towel</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" id="contact">
+    <div class="wrap">
+      <h2>Enroll at AquaFlow</h2>
+      <p>Book a free trial or ask about batches and fees.</p>
+      <a class="btn" href="#contact">Enroll Now</a>
+      <a href="tel:+915551234567">+91 555 123 4567</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a href="#home" class="logo">AquaFlow</a>
+      <p>Swimming academy for all ages. Learn to swim, squad training, and fitness. Safe, structured, and fun.</p>
+    </div>
+    <div>
+      <h4>Academy</h4>
+      <a href="#programs">Programs</a>
+      <a href="#levels">Levels</a>
+      <a href="#timings">Timings</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+      <p style="margin-top:12px;">📧 info@aquaflow.in · 📞 +91 555 123 4567</p>
+    </div>
+    <div class="copy">&copy; 2026 AquaFlow Swimming Academy. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  var menuBtn = document.getElementById('menuBtn');
+  var nav = document.getElementById('nav');
+  if (menuBtn && nav) {
+    function closeMenu() { menuBtn.classList.remove('active'); nav.classList.remove('active'); document.body.style.overflow = ''; }
+    menuBtn.addEventListener('click', function() {
+      menuBtn.classList.toggle('active');
+      nav.classList.toggle('active');
+      document.body.style.overflow = nav.classList.contains('active') ? 'hidden' : '';
+    });
+    nav.querySelectorAll('a').forEach(function(a) { a.addEventListener('click', closeMenu); });
+  }
+});
+</script>
+</body>
+</html>
